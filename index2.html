@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1142 國際策略管理 - 聯發科技 MediaTek 分析</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { transition: background-color 0.3s, color 0.3s; }
+        
+        /* 翻轉卡片樣式 */
+        .flip-card { background-color: transparent; perspective: 1000px; height: 320px; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; border-radius: 1.5rem; padding: 2rem; }
+        .flip-card-back { transform: rotateY(180deg); }
+
+        /* 客製化捲軸 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #64748b; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-all duration-300">
+
+    <!-- 導航欄 -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="font-bold text-xl tracking-tight text-blue-600 dark:text-blue-400">MediaTek Strategic Analysis</div>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" class="hover:text-blue-500 transition" data-zh="公司介紹" data-en="About">公司介紹</a>
+                <a href="#strategy" class="hover:text-blue-500 transition" data-zh="策略分析" data-en="Strategy">策略分析</a>
+                <a href="#interaction" class="hover:text-blue-500 transition" data-zh="互動學習" data-en="Interactive">互動學習</a>
+                <a href="#career" class="hover:text-blue-500 transition" data-zh="職缺資訊" data-en="Careers">職缺資訊</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button id="langToggle" title="切換語言 / Switch Language" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                    <i class="fa-solid fa-language"></i>
+                </button>
+                <button id="themeToggle" title="切換主題 / Toggle Theme" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition">
+                    <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄區塊 -->
+    <header class="pt-32 pb-20 px-4 text-center bg-gradient-to-b from-blue-50 to-white dark:from-slate-900 dark:to-slate-950">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6" data-zh="聯發科技：全球半導體的領航者" data-en="MediaTek: A Global Leader in Semiconductors">聯發科技：全球半導體的領航者</h1>
+            <p class="text-lg text-slate-600 dark:text-slate-400 mb-8" data-zh="1142 國際策略管理專案：深度企業個案分析" data-en="1142 International Strategic Management: Corporate Case Study">1142 國際策略管理專案：深度企業個案分析</p>
+            <a href="#about" class="bg-blue-600 text-white px-8 py-3 rounded-full inline-block shadow-lg hover:bg-blue-700 transition cursor-pointer" data-zh="開始探索" data-en="Start Exploring">開始探索</a>
+        </div>
+    </header>
+
+    <!-- 小組協作區塊 -->
+    <section class="max-w-5xl mx-auto py-8 px-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-xl border border-slate-100 dark:border-slate-800">
+            <h2 class="text-2xl font-bold mb-4 flex items-center" data-zh="團隊協作與整合" data-en="Team Collaboration">
+                <i class="fa-solid fa-users-rectangle mr-3 text-blue-500"></i>團隊協作與整合
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed" data-zh="本小組全體成員共同參與了聯發科技的資料蒐集與分析。我們並非採取傳統的「切割式」分工，而是透過雲端協作平台，讓每位成員針對策略邏輯與網頁介面提出優化建議，達成跨領域的團隊整合目標。" data-en="All team members participated in data collection and analysis of MediaTek. Instead of traditional fragmented division of labor, we utilized cloud collaboration platforms to ensure every member contributed to the strategic logic and web UI, achieving cross-disciplinary team integration.">
+                本小組全體成員共同參與了聯發科技的資料蒐集與分析。我們並非採取傳統的「切割式」分工，而是透過雲端協作平台，讓每位成員針對策略邏輯與網頁介面提出優化建議，達成跨領域的團隊整合目標。
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= 新增：完整的公司介紹與財務區塊 ================= -->
+    <section id="about" class="py-20 bg-white dark:bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center" data-zh="公司概況與營運基礎" data-en="Company Overview & Operations">公司概況與營運基礎</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <!-- 左側：發展歷史時間軸 -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <i class="fa-solid fa-clock-rotate-left text-blue-500 mr-3"></i>
+                        <span data-zh="企業演進與歷史" data-en="Corporate History">企業演進與歷史</span>
+                    </h3>
+                    <div class="border-l-2 border-blue-200 dark:border-blue-900 ml-4 pl-6 space-y-8 relative">
+                        <!-- 節點 1 -->
+                        <div class="relative">
+                            <div class="absolute -left-[35px] bg-blue-500 w-4 h-4 rounded-full border-4 border-white dark:border-slate-950"></div>
+                            <h4 class="font-bold text-lg text-blue-600 dark:text-blue-400">1997 - 草創與光碟機時代</h4>
+                            <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm">自聯華電子(UMC)分家獨立，初期專注於 CD/DVD 光碟機控制晶片，迅速成為全球龍頭。</p>
+                        </div>
+                        <!-- 節點 2 -->
+                        <div class="relative">
+                            <div class="absolute -left-[35px] bg-blue-500 w-4 h-4 rounded-full border-4 border-white dark:border-slate-950"></div>
+                            <h4 class="font-bold text-lg text-blue-600 dark:text-blue-400">2000s - 破壞式創新進軍手機</h4>
+                            <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm">推出「Turnkey Solution (公板模式)」，大幅降低手機製造門檻，稱霸 2G/3G 功能型手機市場。</p>
+                        </div>
+                        <!-- 節點 3 -->
+                        <div class="relative">
+                            <div class="absolute -left-[35px] bg-blue-500 w-4 h-4 rounded-full border-4 border-white dark:border-slate-950"></div>
+                            <h4 class="font-bold text-lg text-blue-600 dark:text-blue-400">2012 - 併購與智慧型手機轉型</h4>
+                            <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm">併購晨星半導體(MStar)鞏固電視晶片龍頭，並全面轉向 Android 智慧型手機晶片研發。</p>
+                        </div>
+                        <!-- 節點 4 -->
+                        <div class="relative">
+                            <div class="absolute -left-[35px] bg-blue-500 w-4 h-4 rounded-full border-4 border-white dark:border-slate-950"></div>
+                            <h4 class="font-bold text-lg text-blue-600 dark:text-blue-400">2020s - 5G與AI高階市場突破</h4>
+                            <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm">推出「天璣(Dimensity)」系列，成功打入旗艦機市場；佈局 Wi-Fi 7、車用電子與 Edge AI。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：組織架構 -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <i class="fa-solid fa-sitemap text-indigo-500 mr-3"></i>
+                        <span data-zh="組織架構 (矩陣式管理)" data-en="Organizational Structure">組織架構 (矩陣式管理)</span>
+                    </h3>
+                    <div class="space-y-6">
+                        <!-- 事業群 -->
+                        <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                            <h4 class="font-bold text-lg mb-4 text-indigo-600 dark:text-indigo-400 border-b pb-2 dark:border-slate-700">事業層級 (Business Units)</h4>
+                            <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+                                <li class="flex items-start"><i class="fa-solid fa-mobile-screen mt-1 mr-3 text-slate-400"></i><div><strong>無線通訊事業部 (WCG):</strong> 負責 4G/5G 智慧型手機晶片 (如天璣系列)，為公司最大營收來源。</div></li>
+                                <li class="flex items-start"><i class="fa-solid fa-network-wired mt-1 mr-3 text-slate-400"></i><div><strong>運算聯通元宇宙事業部 (CCM):</strong> 涵蓋 Wi-Fi、智慧電視、物聯網、Chromebook 及車用電子 (Dimensity Auto)。</div></li>
+                                <li class="flex items-start"><i class="fa-solid fa-bolt mt-1 mr-3 text-slate-400"></i><div><strong>電源管理事業部:</strong> 主要由子公司立錡科技(Richtek)負責，提供各式電源管理 IC。</div></li>
+                            </ul>
+                        </div>
+                        <!-- 功能單位 -->
+                        <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+                            <h4 class="font-bold text-lg mb-4 text-indigo-600 dark:text-indigo-400 border-b pb-2 dark:border-slate-700">功能層級 (Functional Units)</h4>
+                            <ul class="grid grid-cols-2 gap-3 text-sm text-slate-700 dark:text-slate-300">
+                                <li><i class="fa-solid fa-microchip mr-2 text-slate-400"></i>研發本部 (R&D)</li>
